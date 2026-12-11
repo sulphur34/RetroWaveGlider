@@ -38,7 +38,7 @@ namespace Glider
 
         public void AddVerticalVelocity()
         {
-            _rigidbody.velocity = _zeroVerticalVelocity;
+            _rigidbody.linearVelocity = _zeroVerticalVelocity;
             _rigidbody.AddTorque(40f);
             _rigidbody.AddForce(Vector2.up * _tapForce, ForceMode2D.Force);
         }
@@ -46,12 +46,12 @@ namespace Glider
         public void AddHorizontalVelocity()
         {
             _currentSpeed = Mathf.Lerp(_currentSpeed, _accelerationSpeed, Time.deltaTime);
-            _rigidbody.velocity = new Vector2(_currentSpeed, _rigidbody.velocity.y);
+            _rigidbody.linearVelocity = new Vector2(_currentSpeed, _rigidbody.linearVelocity.y);
         }
 
         public void Reset()
         {
-            _rigidbody.velocity = _zeroVerticalVelocity;
+            _rigidbody.linearVelocity = _zeroVerticalVelocity;
             transform.position = _startPosition;
             transform.rotation = _zeroRotation;
         }
